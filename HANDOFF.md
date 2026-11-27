@@ -58,13 +58,22 @@ These rules keep unrelated posts out of the list:
 
 ## 2. Starting version
 
-| | Commit |
-| --- | --- |
-| **Starter commit (your upload)** | `615e9cfe835c647208bb8a3088a52955763f9ee6` — "Add Find-IT source archive" |
-| Source unpacked from the zip, with no code changes | `ba12ca12b36c062bdc52e2d5265cc0a8a1d63b86` — "Unpack Find-IT source into repository root" |
-| Task 3 | the commit that adds this HANDOFF.md, on top of `ba12ca1` |
+- **Starter version:** `Find-IT-local-app.zip` from commit `615e9cfe835c647208bb8a3088a52955763f9ee6` ("Add Find-IT source archive") in [jblloydg/findit-campus-lost-and-found](https://github.com/jblloydg/findit-campus-lost-and-found).
+- **Task 3 was built on that code without any other changes.**
 
-The Git history was kept as it was. The original `Find-IT-local-app.zip` is no longer in the current files, but you can still get it from commit `615e9cf`.
+**Where the history lives:**
+- **jblloydg/findit-campus-lost-and-found** keeps the full step-by-step history:
+  1. `615e9cf`: the starter zip
+  2. `ba12ca1`: the zip unpacked, with no code changes
+  3. `4361612`: Task 3
+  4. `36941d8`: an undo commit. Task 3 was pushed there by mistake, so this commit puts that repo back to the starter files.
+- **This repo (jblloydg/3)** starts at `cbc9bc2`, "Import code from findit-campus-lost-and-found (4361612)". That one commit holds the starter code plus Task 3, and its files are identical to `4361612`.
+
+To see exactly what Task 3 changed compared with the starter, run this in a clone of findit-campus-lost-and-found:
+
+```
+git diff ba12ca1 4361612
+```
 
 ## 3. Files changed
 
@@ -115,8 +124,8 @@ Install Python 3.12 or later and Git. Then:
 
 ```powershell
 # 1. Get the code (skip if you already have a fresh clone)
-git clone https://github.com/jblloydg/findit-campus-lost-and-found.git
-cd findit-campus-lost-and-found
+git clone https://github.com/jblloydg/3.git findit-task3
+cd findit-task3
 
 # 2. Create and activate a virtual environment
 python -m venv .venv
